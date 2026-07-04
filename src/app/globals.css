@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Noto Serif Ethiopic", "Noto Serif", serif;
+  --font-body: "Noto Sans Ethiopic", "Noto Sans", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0a1128;
+  color: #f4f1e8;
+}
+
+/* Subtle telsem/cross-inspired repeating motif used sparingly as a signature texture */
+.motif-bg {
+  background-image: radial-gradient(circle at 1px 1px, rgba(212, 169, 58, 0.15) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+.gold-underline {
+  position: relative;
+}
+.gold-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  height: 3px;
+  width: 48px;
+  background: linear-gradient(90deg, #d4a93a, transparent);
+  border-radius: 2px;
+}
+
+::selection {
+  background: #d4a93a;
+  color: #0a1128;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
